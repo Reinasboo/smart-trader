@@ -1,0 +1,67 @@
+{
+  "name": "Smart Trader - SOL DeFi",
+  "description": "AI-powered on-chain trading terminal with real-time market scanning",
+  "version": "1.0.0",
+  "strategies": [
+    {
+      "id": "aggressive",
+      "name": "Aggressive Growth",
+      "description": "High-risk, high-reward strategy",
+      "kolMinCount": 3,
+      "smartMoneyMinCount": 3,
+      "priceChangeMinPercent": 10,
+      "minVolume": 5000,
+      "defaultBuyAmount": 0.5,
+      "takeProfitPercent": 100,
+      "stopLossPercent": 15
+    },
+    {
+      "id": "balanced",
+      "name": "Balanced",
+      "description": "Medium-risk strategy",
+      "kolMinCount": 2,
+      "smartMoneyMinCount": 2,
+      "priceChangeMinPercent": 5,
+      "minVolume": 1000,
+      "defaultBuyAmount": 0.1,
+      "takeProfitPercent": 50,
+      "stopLossPercent": 20
+    },
+    {
+      "id": "conservative",
+      "name": "Conservative Income",
+      "description": "Low-risk strategy",
+      "kolMinCount": 1,
+      "smartMoneyMinCount": 1,
+      "priceChangeMinPercent": 3,
+      "minVolume": 500,
+      "defaultBuyAmount": 0.05,
+      "takeProfitPercent": 30,
+      "stopLossPercent": 25
+    },
+    {
+      "id": "smartmoney",
+      "name": "Smart Money Tracking",
+      "description": "Follow smart money wallets",
+      "kolMinCount": 0,
+      "smartMoneyMinCount": 5,
+      "priceChangeMinPercent": 2,
+      "minVolume": 5000,
+      "defaultBuyAmount": 0.2,
+      "takeProfitPercent": 50,
+      "stopLossPercent": 20
+    }
+  ],
+  "riskManagement": {
+    "maxConcurrentTrades": 5,
+    "maxWalletExposurePercent": 50,
+    "maxTradeSize": 1.0,
+    "minTradeSize": 0.01
+  },
+  "monitoring": {
+    "scanIntervalMs": 1000,
+    "positionCheckIntervalMs": 5000,
+    "reportIntervalMs": 300000
+  },
+  "network": "mainnet-beta"
+}

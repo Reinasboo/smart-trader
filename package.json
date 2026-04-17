@@ -1,0 +1,37 @@
+{
+  "name": "smart-trader",
+  "version": "1.0.0",
+  "description": "Autonomous on-chain trading terminal with GMGN API",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index-enhanced.js",
+    "start-legacy": "node src/index.js",
+    "setup": "node scripts/setup.js",
+    "dashboard": "node scripts/dashboard.js",
+    "dashboard:export": "node scripts/dashboard.js export",
+    "help": "node scripts/dashboard.js help",
+    "install:check": "node scripts/install-check.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js",
+    "validate": "npm run build && npm run test"
+  },
+  "keywords": [
+    "solana",
+    "trading",
+    "gmgn",
+    "automation",
+    "bot",
+    "dex"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

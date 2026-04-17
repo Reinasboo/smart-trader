@@ -1,0 +1,215 @@
+{
+  "name": "SmartTrader - Advanced Strategy Suite",
+  "description": "Optimized trading strategies for small to medium portfolios",
+  "version": "2.0.0",
+  "strategies": [
+    {
+      "id": "smallportfolio-scalp",
+      "name": "Small Portfolio Scalper",
+      "description": "Optimized for portfolios <1 SOL: 10-15% quick wins",
+      "tiers": {
+        "scalp": {
+          "allocation": 0.5,
+          "takeProfitPercent": 12,
+          "stopLossPercent": 8,
+          "holdTimeMinutes": 5,
+          "description": "Fast flips for quick compounding"
+        },
+        "swing": {
+          "allocation": 0.3,
+          "takeProfitPercent": 35,
+          "stopLossPercent": 15,
+          "holdTimeMinutes": 60,
+          "description": "Medium-term holds"
+        },
+        "position": {
+          "allocation": 0.2,
+          "takeProfitPercent": 75,
+          "stopLossPercent": 20,
+          "holdTimeMinutes": 1440,
+          "description": "Overnight holds for bigger gains"
+        }
+      },
+      "entryConditions": {
+        "kolMinCount": 1,
+        "smartMoneyMinCount": 2,
+        "priceChangeMinPercent": 3,
+        "minVolume": 500,
+        "scoreMinimum": 65,
+        "description": "Lower barriers for small positions"
+      },
+      "positionSizing": {
+        "minTradeSize": 0.01,
+        "maxTradeSize": 0.5,
+        "maxConcurrentTrades": 8,
+        "baseAmount": 0.05,
+        "confidenceMultiplier": true,
+        "description": "Scale position size by opportunity score"
+      },
+      "riskManagement": {
+        "maxDrawdownPercent": 15,
+        "profitLockAt": 5,
+        "trailingStopPercent": 3,
+        "allowReentry": true,
+        "reentryAfterMinutes": 15
+      }
+    },
+    {
+      "id": "smallportfolio-aggressive",
+      "name": "Small Portfolio Aggressive",
+      "description": "Higher-risk for <1 SOL portfolios: compound faster",
+      "tiers": {
+        "scalp": {
+          "allocation": 0.6,
+          "takeProfitPercent": 15,
+          "stopLossPercent": 6,
+          "holdTimeMinutes": 3
+        },
+        "swing": {
+          "allocation": 0.25,
+          "takeProfitPercent": 50,
+          "stopLossPercent": 12,
+          "holdTimeMinutes": 30
+        },
+        "position": {
+          "allocation": 0.15,
+          "takeProfitPercent": 100,
+          "stopLossPercent": 18,
+          "holdTimeMinutes": 480
+        }
+      },
+      "entryConditions": {
+        "kolMinCount": 1,
+        "smartMoneyMinCount": 1,
+        "priceChangeMinPercent": 5,
+        "minVolume": 300,
+        "scoreMinimum": 60
+      },
+      "positionSizing": {
+        "minTradeSize": 0.01,
+        "maxTradeSize": 0.3,
+        "maxConcurrentTrades": 10,
+        "baseAmount": 0.03,
+        "confidenceMultiplier": true
+      },
+      "riskManagement": {
+        "maxDrawdownPercent": 20,
+        "profitLockAt": 3,
+        "trailingStopPercent": 2,
+        "allowReentry": true,
+        "reentryAfterMinutes": 10
+      }
+    },
+    {
+      "id": "smallportfolio-conservative",
+      "name": "Small Portfolio Conservative",
+      "description": "Steady growth for <1 SOL: minimize losses",
+      "tiers": {
+        "scalp": {
+          "allocation": 0.4,
+          "takeProfitPercent": 10,
+          "stopLossPercent": 10,
+          "holdTimeMinutes": 10
+        },
+        "swing": {
+          "allocation": 0.4,
+          "takeProfitPercent": 25,
+          "stopLossPercent": 18,
+          "holdTimeMinutes": 120
+        },
+        "position": {
+          "allocation": 0.2,
+          "takeProfitPercent": 50,
+          "stopLossPercent": 25,
+          "holdTimeMinutes": 2880
+        }
+      },
+      "entryConditions": {
+        "kolMinCount": 2,
+        "smartMoneyMinCount": 2,
+        "priceChangeMinPercent": 2,
+        "minVolume": 1000,
+        "scoreMinimum": 70
+      },
+      "positionSizing": {
+        "minTradeSize": 0.01,
+        "maxTradeSize": 0.08,
+        "maxConcurrentTrades": 5,
+        "baseAmount": 0.02,
+        "confidenceMultiplier": true
+      },
+      "riskManagement": {
+        "maxDrawdownPercent": 10,
+        "profitLockAt": 8,
+        "trailingStopPercent": 5,
+        "allowReentry": true,
+        "reentryAfterMinutes": 30
+      }
+    },
+    {
+      "id": "smartmoney-follower",
+      "name": "Smart Money Follower",
+      "description": "Follow whale activity for high-confidence trades",
+      "tiers": {
+        "scalp": {
+          "allocation": 0.3,
+          "takeProfitPercent": 20,
+          "stopLossPercent": 10
+        },
+        "swing": {
+          "allocation": 0.4,
+          "takeProfitPercent": 60,
+          "stopLossPercent": 15
+        },
+        "position": {
+          "allocation": 0.3,
+          "takeProfitPercent": 120,
+          "stopLossPercent": 20
+        }
+      },
+      "entryConditions": {
+        "kolMinCount": 0,
+        "smartMoneyMinCount": 4,
+        "priceChangeMinPercent": 1,
+        "minVolume": 2000,
+        "scoreMinimum": 75
+      },
+      "positionSizing": {
+        "minTradeSize": 0.05,
+        "maxTradeSize": 1.0,
+        "maxConcurrentTrades": 5,
+        "baseAmount": 0.1,
+        "confidenceMultiplier": true
+      },
+      "riskManagement": {
+        "maxDrawdownPercent": 12,
+        "profitLockAt": 15,
+        "trailingStopPercent": 8,
+        "allowReentry": true,
+        "reentryAfterMinutes": 20
+      }
+    }
+  ],
+  "globalRiskLimits": {
+    "maxDailyLosses": -0.25,
+    "maxConcurrentLosses": 3,
+    "tradingHours": "24/7",
+    "minAccountBalance": 0.01,
+    "emergencyStopAt": -0.5
+  },
+  "scoring": {
+    "kolWeight": 0.15,
+    "smartMoneyWeight": 0.35,
+    "volumeWeight": 0.2,
+    "momentumWeight": 0.2,
+    "holderGrowthWeight": 0.1,
+    "description": "Weights for opportunity score calculation"
+  },
+  "executionTuning": {
+    "slippagePercent": 1.5,
+    "antiMEVEnabled": true,
+    "priorityFeeStrategy": "adaptive",
+    "maxRetries": 3,
+    "timeoutSeconds": 30
+  }
+}
